@@ -36,4 +36,8 @@ TIKTOK_CAPTION_MAX_CHARS = 2200
 IG_QUEUE_SSH_HOST = "skynet"
 IG_QUEUE_DIR = "/opt/stacks/ig-queue"
 IG_WEBHOOK_URL = "http://skynet:5678/webhook/ig-encolar"  # MagicDNS de Tailscale
+# Si corre el tailscaled en modo userspace (sin interfaz), el sistema no resuelve "skynet":
+# el webhook sale por su proxy HTTP, igual que ssh usa su ProxyCommand (~/.ssh/config).
+IG_TAILSCALE_USERSPACE_SOCK = Path.home() / ".tailscale-userspace" / "tailscaled.sock"
+IG_TAILSCALE_PROXY = "http://localhost:1055"
 IG_UPLOADER_KEY_FILE = Path.home() / ".config" / "shorts-uploader" / "ig-uploader-key"
