@@ -38,7 +38,7 @@ Las tres corren en paralelo cuando se aprieta el botón.
 |---|---|---|
 | YouTube | Data API v3 (`videos.insert`): publica ya (public) o programa (private + `publishAt`) | YouTube |
 | TikTok | Playwright en TikTok Studio, deja el video programado o lo publica ya | TikTok |
-| Instagram | `scp` del video a skynet + `POST /webhook/ig-encolar` a n8n (por Tailscale, header `X-Uploader-Key`) | n8n en skynet |
+| Instagram | `scp` del video a skynet + `POST /webhook/ig-encolar` a n8n (por la Wi-Fi a skynet.local; Tailscale queda pausado con `IG_RED` en config.py; header `X-Uploader-Key`) | n8n en skynet |
 
 La API de Instagram no programa Reels y el container que arma vence a las 24 h, así que n8n
 (proyecto `~/Proyectos/ig-scheduler`) espera hasta 22 h antes, sube el video a Cloudflare R2

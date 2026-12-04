@@ -33,11 +33,15 @@ META_BUSINESS_URL = "https://business.facebook.com/latest/home"
 TIKTOK_CAPTION_MAX_CHARS = 2200
 
 # Instagram: lo programa n8n en skynet (ver ~/Proyectos/ig-scheduler)
-IG_QUEUE_SSH_HOST = "skynet"
+# Red para llegar a skynet: "lan" (misma Wi-Fi, IP local) o "tailscale" (pausado).
+IG_RED = "lan"
+IG_LAN_IP = "skynet.local"  # nombre de skynet en la Wi-Fi de casa (avahi), sigue a la IP si cambia
+IG_QUEUE_SSH_HOST = f"franc@{IG_LAN_IP}" if IG_RED == "lan" else "skynet"
 IG_QUEUE_DIR = "/opt/stacks/ig-queue"
-IG_WEBHOOK_URL = "http://skynet:5678/webhook/ig-encolar"  # MagicDNS de Tailscale
-# Si corre el tailscaled en modo userspace (sin interfaz), el sistema no resuelve "skynet":
-# el webhook sale por su proxy HTTP, igual que ssh usa su ProxyCommand (~/.ssh/config).
+IG_WEBHOOK_URL = f"http://{IG_LAN_IP if IG_RED == 'lan' else 'skynet'}:5678/webhook/ig-encolar"
+# Solo con IG_RED = "tailscale": si corre el tailscaled en modo userspace (sin interfaz),
+# el sistema no resuelve "skynet": el webhook sale por su proxy HTTP, igual que ssh usa
+# su ProxyCommand (~/.ssh/config).
 IG_TAILSCALE_USERSPACE_SOCK = Path.home() / ".tailscale-userspace" / "tailscaled.sock"
 IG_TAILSCALE_PROXY = "http://localhost:1055"
 IG_UPLOADER_KEY_FILE = Path.home() / ".config" / "shorts-uploader" / "ig-uploader-key"
